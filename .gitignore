@@ -1,0 +1,10 @@
+# 虚拟环境（几百 MB，绝不提交）
+.venv/
+
+# 密钥（明文 API Key，绝不提交）
+.env
+
+# Python 缓存
+__pycache__/
+*.pyc
+.pytest_cache/
