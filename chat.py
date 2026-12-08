@@ -8,5 +8,10 @@ import os
 from dotenv import load_dotenv
 
 load_dotenv()
+base_url = os.getenv("DEEPSEEK_BASE_URL")
+model = os.getenv("DEEPSEEK_MODEL")
 key = os.getenv("DEEPSEEK_API_KEY")
 print("读到了吗：", bool(key), "长度：", len(key or ""))
+print("Base URL：", base_url)
+print("Model：", model)
+print("Key：", key[:6] if key else None)
