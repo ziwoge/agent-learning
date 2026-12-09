@@ -34,3 +34,6 @@ print("实际请求:", url)
 resp = httpx.post(url, headers=headers, json=paylaod,timeout=60)
 print("响应状态码：", resp.status_code)
 print("原始响应", resp.text[:300])
+data = resp.json()
+reply=data["choices"][0]["message"]["content"]
+print("模型回复：", reply)
