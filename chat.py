@@ -8,10 +8,28 @@ import os
 from dotenv import load_dotenv
 
 load_dotenv()
-base_url = os.getenv("DEEPSEEK_BASE_URL")
+url = os.getenv("DEEPSEEK_BASE_URL")
 model = os.getenv("DEEPSEEK_MODEL")
 key = os.getenv("DEEPSEEK_API_KEY")
 print("读到了吗：", bool(key), "长度：", len(key or ""))
-print("Base URL：", base_url)
+print("Base URL：", url)
 print("Model：", model)
 print("Key：", key[:6] if key else None)
+import httpx
+headers={
+    "Authorization": "Bearer " + key,#Bearer 需要空格
+    "Content-Type": "application/json",
+}
+
+paylaod={
+    "model": model,
+    "messages": [
+        {"role": "user", "content": "你好，请用一句话介绍你自己。"}
+    ],
+}
+print("请求头：",{ "Authorization":"Bearer " + key[:6] + "...", "Content-Type":headers["Content-Type"] })
+print("请求体：", paylaod)
+print("实际请求:", url)
+resp = httpx.post(url, headers=headers, json=paylaod,timeout=60)
+print("响应状态码：", resp.status_code)
+print("原始响应", resp.text[:300])
