@@ -61,4 +61,4 @@ while True:
     messages.append({"role": "user", "content": text})
     reply=chat(messages)
     print("模型：", reply)
-    messages.append({"role": "assistant", "content": reply})
+    #messages.append({"role": "assistant", "content": reply})
