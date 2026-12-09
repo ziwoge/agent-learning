@@ -8,7 +8,8 @@ import os
 from dotenv import load_dotenv
 
 load_dotenv()
-url = os.getenv("DEEPSEEK_BASE_URL")
+base_url = os.getenv("DEEPSEEK_BASE_URL")
+url = base_url.rstrip("/") + "/chat/completions"
 model = os.getenv("DEEPSEEK_MODEL")
 key = os.getenv("DEEPSEEK_API_KEY")
 print("读到了吗：", bool(key), "长度：", len(key or ""))
