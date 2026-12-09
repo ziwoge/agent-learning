@@ -5,6 +5,7 @@
     D:\\新项目\\妹妹台账\\.venv\\Scripts\\python.exe chat.py
 """
 import os
+from pyexpat.errors import messages
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -37,3 +38,27 @@ print("原始响应", resp.text[:300])
 data = resp.json()
 reply=data["choices"][0]["message"]["content"]
 print("模型回复：", reply)
+def chat(message):
+    headers={
+    "Authorization": "Bearer " + key,#Bearer 需要空格
+    "Content-Type": "application/json",
+    }
+
+    paylaod={
+    "model": model,
+    "messages": messages,
+    }
+    resp = httpx.post(url, headers=headers, json=paylaod,timeout=60)
+    return resp.json()["choices"][0]["message"]["content"]
+messages=[]
+print("输入 exit 退出")
+while True:
+    text=input("你：").strip()
+    if not text:
+        continue
+    if text.lower() == "exit":
+        break
+    messages.append({"role": "user", "content": text})
+    reply=chat(messages)
+    print("模型：", reply)
+    messages.append({"role": "assistant", "content": reply})
